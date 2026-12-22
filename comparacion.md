@@ -1,0 +1,13 @@
+## Comparativa directa: Felić et al. (2025) vs. este estudio
+
+| Eje | Felić et al. (2025) (ISGSR 2025, 5 págs.) | Este estudio |
+| :--- | :--- | :--- |
+| **Foco y objetivo** | Estimación puntual multiparámetro ($\gamma_{\text{sat}}$, $s_u$, $V_s$ / $G_0$) dentro del marco APD de TU Graz | Profundidad sobre $\gamma$: sesgo vs. dispersión, incertidumbre y propagación en variables de diseño |
+| **Tamaño de base de laboratorio ($\gamma$)** | **384 pares** de $\gamma$ (Ballina, NGTS, Países Bajos y datos privados de Noruega y Austria) y 84 para $s_u$ | **1,182 pares válidos** de $\gamma$ (sobre 1,544 acoplados en 148 sondajes `CPT_name`) — **más de 3×** en muestra de $\gamma$ |
+| **Base *in situ* de aplicación** | 300 sondajes sísmicos (46 SCPT + 254 SCPTu = **21,760 lecturas** para $V_s$) + validación en 2 perfiles NGTS (`HALC11` y `ONSC08`) | **11,684 sondajes** (`CPT`, `CPTu`, `SCPT`, `SCPTu`) = **15,396,387 lecturas** |
+| **Algoritmos evaluados** | Exclusivamente **1 modelo**: `XGBoost` | **5 familias**: empírico, lineal (`Ridge`), kernel (`SVR`), ensambles (`RandomForestRegressor`, `LightGBM`, `XGBoost`) |
+| **Variables de entrada ($X$)** | `Depth`, $q_c$, $f_s$, $R_f$ (sin `u2` ni estudio de ablación) | Mismas 4 señales universales (+ logaritmos) en **Modelo A** + **ablación controlada con `u2` por `SBT`** en **Modelo B** |
+| **Correlaciones empíricas de $\gamma$** | C1: Robertson & Cabal (2010) y C2: Lengkeek & Brinkgreve (2022) | Robertson & Cabal (2010) *(y opcionalmente Lengkeek & Brinkgreve 2022, usando las mismas entradas)* |
+| **Validación e hiperparámetros** | Split **80/20** + `10-fold CV` + `early stopping` (10 rondas) + Evolución Diferencial (`pymoo`, pob. 25, hasta 1,000 iter., maximizando $R^2$). **No especifican agrupación espacial por sondaje** | **`Nested GroupKFold` (`5 × 4`)** sobre `CPT_name` + Optuna (30–50 *trials*) + sensibilidad por `Horizontal distance (m)` + prueba regional sobre `Destination (-)` |
+| **Métricas de evaluación** | Exclusivamente **$R^2$** ($\gamma_{\text{sat}}: 0.89$, $s_u: 0.63$, $V_s: 0.58$). Sin `RMSE`, `MAE`, sesgo (`MBE`) ni métricas numéricas en los 2 perfiles NGTS | `RMSE`, `MAE`, **`MBE` (sesgo sistemático)**, dispersión e intervalos de incertidumbre desglosados por `SBT` y profundidad |
+| **Propagación vertical** | Calculan $G_0 = V_s^2 \cdot \gamma_{\text{sat}}/9.81$, pero para $\sigma_v$ en $s_u$ (Ec. 5) usan el **promedio de C1 y C2**, no el $\gamma_{\text{sat}}$ del ML ni el error acumulado | Integración vertical explícita de $\gamma$ hacia **$\sigma_{v0}$, $\sigma'_{v0}$, $I_c$ y $LPI$ (0–20 m)** midiendo cómo se acumula el sesgo frente al ruido aleatorio |
