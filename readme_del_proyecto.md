@@ -1,5 +1,7 @@
 # Estimación de Peso Unitario ($\gamma$) desde CPT y Propagación Vertical de Incertidumbre
 
+https://notebook.google.com/notebook/2b61ae99-9196-41bc-9009-eca7640215f7
+
 Repositorio de código y análisis reproducible para el estudio comparativo entre **correlaciones empíricas tradicionales** y **modelos de *machine learning*** en la estimación del peso unitario total del suelo ($\gamma$) a partir de ensayos de penetración de cono (CPT/CPTu), evaluando cómo el **sesgo sistemático (`MBE`)** y la **dispersión aleatoria** se propagan al integrarse verticalmente en variables de diseño geotécnico ($\sigma'_{v0}$, $I_c$ y $LPI$).
 
 > **Enfoque científico:** Más allá de optimizar el error puntual de $\gamma$, el objetivo central es cuantificar **cómo cambia la estructura del error** (sesgo frente a ruido aleatorio) al acumularse en profundidad sobre miles de perfiles reales *in situ*.
